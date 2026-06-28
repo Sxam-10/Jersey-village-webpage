@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jersey Village - Premium Jerseys & Clothing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Jersey Village</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count" class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Welcome to Jersey Village</h1>
+        <p>Premium Football Jerseys & Fashion Clothing</p>
+        <a href="#shop" class="btn">Shop Now</a>
+    </section>
+
+    <section id="shop" class="shop-section">
+        <h2>Our Products</h2>
+        <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <section id="about" class="about-section">
+        <h2>About Us</h2>
+        <p>We provide high-quality jerseys and clothing with fast delivery across Nepal.</p>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Contact Us</h2>
+        <p>Email: <a href="mailto:jerseyvillage6@gmail.com">jerseyvillage6@gmail.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/977974939536">+977 974939536</a></p>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">×</span>
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total: <span id="cart-total">0</span></div>
+            <button onclick="checkout()" class="btn checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">×</span>
+            <h2>Checkout</h2>
+            <form id="checkout-form">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="tel" id="phone" placeholder="Phone Number (e.g. 974939536)" required>
+                <textarea id="address" placeholder="Full Delivery Address" required></textarea>
+                <textarea id="notes" placeholder="Additional Notes (Optional)"></textarea>
+                
+                <button type="button" onclick="sendToWhatsApp()" class="btn" style="background:#25D366; margin:10px 0;">📱 Send via WhatsApp</button>
+                <button type="button" onclick="sendToEmail()" class="btn" style="background:#4285F4;">✉️ Send via Email</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
